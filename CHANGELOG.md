@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.3
+
+- The distribution image is built on Alpine 3.24 (3.20 is out of support) and
+  upgrades its packages at build time, so it no longer carries musl 1.2.5-r3
+  (CVE-2026-107891). The `/cev` payload is unchanged.
+- The open-pryv.io smoke example turns mail off with the boolean
+  `services.email.enabled` (open-pryv.io 2.0.0-rc.91 refuses the former object
+  form at boot).
+- GitHub Actions pinned to commits and updated.
+
 ## 0.1.2
 
 - Publish the distribution image for `linux/amd64` and `linux/arm64` (one

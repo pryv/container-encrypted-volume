@@ -1,7 +1,9 @@
 # Distribution image: carries the /cev payload so application images can
 #   COPY --from=pryvio/container-encrypted-volume:<tag> /cev /opt/cev
 # This image is not meant to run on its own.
-FROM alpine:3.20
+FROM alpine:3.24
+# Take the branch's security fixes even when the base tag lags behind them.
+RUN apk upgrade --no-cache
 WORKDIR /cev
 COPY cev.sh entrypoint-wrapper.sh ./
 COPY backends/ backends/
