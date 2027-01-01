@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.4
+
+- Rebuild of the distribution image on Alpine 3.24.4 with packages upgraded at
+  build, so it no longer carries busybox 1.37.0-r32 (CVE-2026-38754 and
+  CVE-2026-124747, also reported against its `busybox-binsh` and `ssl_client`
+  subpackages). The `/cev` payload is unchanged.
+
 ## 0.1.3
 
 - The distribution image is built on Alpine 3.24 (3.20 is out of support) and
